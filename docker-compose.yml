@@ -1,0 +1,20 @@
+services:
+  torchtune:
+    build: .
+    container_name: torchtune-finetune
+    runtime: nvidia  # 제거 가능 if deprecated in your setup
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - HF_TOKEN=${HF_TOKEN}  # From .env file
+    volumes:
+      - /tmp:/tmp
+      - ./data:/workspace/data
+      - ./outputs:/workspace/outputs
+    ports:
+      - "8123:8123"
+    stdin_open: true
+    tty: true
+    shm_size: 8g
+volumes:
+  model_cache:
+    driver: local
